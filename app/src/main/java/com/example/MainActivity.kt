@@ -31,6 +31,7 @@ import com.example.ui.screens.CategoryDetailScreen
 import com.example.ui.screens.CurrentAffairsScreen
 import com.example.ui.screens.ExamInstructionsScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.MockBoardSubCategoriesScreen
 import com.example.ui.screens.MockDirectoryScreen
 import com.example.ui.screens.NotificationsScreen
 import com.example.ui.screens.ProfileScreen
@@ -41,6 +42,7 @@ import com.example.ui.screens.QuestionPaletteScreen
 import com.example.ui.screens.SavedQuestionsScreen
 import com.example.ui.screens.ShopScreen
 import com.example.ui.screens.SolutionsAndExplanationsScreen
+import com.example.ui.screens.SubjectMockDetailScreen
 import com.example.ui.screens.TestResultScreen
 import com.example.ui.theme.AppThemeMode
 import com.example.ui.theme.LocalExamPalette
@@ -96,6 +98,8 @@ fun OdishaExamApp(
             is ExamScreenRoute.Notifications,
             is ExamScreenRoute.ProgressDashboard -> BottomNavTab.HOME
             is ExamScreenRoute.MockDirectory,
+            is ExamScreenRoute.MockBoardSubCategories,
+            is ExamScreenRoute.SubjectMockDetail,
             is ExamScreenRoute.CategoryDetail -> BottomNavTab.MOCK
             is ExamScreenRoute.PyqSelectBoard,
             is ExamScreenRoute.PyqBoardList -> BottomNavTab.PYQ
@@ -157,9 +161,39 @@ fun OdishaExamApp(
                             papers = papers,
                             onBackClick = { examViewModel.navigateBack() },
                             onThemeClick = { examViewModel.toggleDarkPaperMode() },
+                            onSelectBoard = { board ->
+                                examViewModel.navigateTo(ExamScreenRoute.MockBoardSubCategories(board))
+                            },
+                            onSelectSubject = { subjectId ->
+                                examViewModel.navigateTo(ExamScreenRoute.SubjectMockDetail(subjectId))
+                            }
+                        )
+                    }
+
+                    is ExamScreenRoute.MockBoardSubCategories -> {
+                        MockBoardSubCategoriesScreen(
+                            board = route.board,
+                            themeMode = effectiveThemeMode,
+                            papers = papers,
+                            onBackClick = { examViewModel.navigateBack() },
+                            onThemeClick = { examViewModel.toggleDarkPaperMode() },
                             onSelectCategory = { categoryId ->
                                 examViewModel.navigateTo(ExamScreenRoute.CategoryDetail(categoryId))
                             }
+                        )
+                    }
+
+                    is ExamScreenRoute.SubjectMockDetail -> {
+                        SubjectMockDetailScreen(
+                            subjectId = route.subjectId,
+                            themeMode = effectiveThemeMode,
+                            papers = papers,
+                            downloadingMap = downloadingMap,
+                            onBackClick = { examViewModel.navigateBack() },
+                            onThemeClick = { examViewModel.toggleDarkPaperMode() },
+                            onDownloadPaper = { paperId -> examViewModel.downloadPaperForOffline(paperId) },
+                            onAttendPaper = { paperId -> examViewModel.openExamInstructions(paperId) },
+                            onDeleteOfflinePaper = { paperId -> examViewModel.deleteOfflinePack(paperId) }
                         )
                     }
 

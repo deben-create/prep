@@ -40,7 +40,85 @@ data class ExamCategoryInfo(
     val demoPaperId: String
 )
 
+data class MockSubjectInfo(
+    val id: String,
+    val title: String,
+    val subtitle: String,
+    val topics: List<String>,
+    val demoPaperId: String
+)
+
 object DemoExamCatalog {
+
+    val subjects: List<MockSubjectInfo> = listOf(
+        MockSubjectInfo(
+            id = "SUBJ_ENGLISH",
+            title = "English",
+            subtitle = "Grammar, Comprehension & Vocabulary",
+            topics = listOf("Tenses & Active-Passive Voice", "Synonyms, Antonyms & Idioms", "Error Spotting & Reading Comprehension"),
+            demoPaperId = "DEMO_SUBJ_ENGLISH"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_ODIA",
+            title = "Odia",
+            subtitle = "Odia Grammar (ବ୍ୟାକରଣ) & Literature",
+            topics = listOf("Sandhi, Samasa & Karaka", "Odia Rudhi & Lokabani", "Eminent Odia Authors & Works"),
+            demoPaperId = "DEMO_SUBJ_ODIA"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_GK",
+            title = "GK",
+            subtitle = "National & International General Knowledge",
+            topics = listOf("Awards, Books & Authors", "Sports, Science & Space", "International Organizations"),
+            demoPaperId = "DEMO_SUBJ_GK"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_ODISHA_GK",
+            title = "Odisha GK",
+            subtitle = "Heritage, Culture, Districts & Schemes",
+            topics = listOf("Temples, Festivals & Dance Forms", "Districts, Rivers & Wildlife", "State Welfare Schemes & Personalities"),
+            demoPaperId = "DEMO_SUBJ_ODISHA_GK"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_ECONOMICS",
+            title = "Economics",
+            subtitle = "Indian Economy, Budget & Banking",
+            topics = listOf("Five-Year Plans & NITI Aayog", "RBI, Monetary Policy & Inflation", "Union & Odisha State Budget"),
+            demoPaperId = "DEMO_SUBJ_ECONOMICS"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_COMPUTER",
+            title = "Computer",
+            subtitle = "MS Office, Networking & Fundamentals",
+            topics = listOf("Hardware, OS & Shortcut Keys", "MS Word, Excel & PowerPoint", "Internet, Cybersecurity & DBMS"),
+            demoPaperId = "DEMO_SUBJ_COMPUTER"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_HISTORY",
+            title = "History",
+            subtitle = "Ancient, Medieval, Modern & Odisha History",
+            topics = listOf("Kalinga War & Dynasties of Odisha", "Indian Freedom Struggle & Paika Rebellion", "Indus Valley, Mauryan & Mughal Era"),
+            demoPaperId = "DEMO_SUBJ_HISTORY"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_POLITY",
+            title = "Polity",
+            subtitle = "Indian Constitution & Governance",
+            topics = listOf("Fundamental Rights & DPSP", "Parliament, President & Judiciary", "Panchayati Raj & Odisha Assembly"),
+            demoPaperId = "DEMO_SUBJ_POLITY"
+        ),
+        MockSubjectInfo(
+            id = "SUBJ_GEOGRAPHY",
+            title = "Geography",
+            subtitle = "Physical, Indian & Odisha Geography",
+            topics = listOf("Mahanadi Basin, Chilika & Coastline", "Monsoon, Soils & Mineral Resources", "National Parks & Mountain Ranges"),
+            demoPaperId = "DEMO_SUBJ_GEOGRAPHY"
+        )
+    )
+
+    fun getSubject(subjectId: String): MockSubjectInfo {
+        return subjects.firstOrNull { it.id == subjectId } ?: subjects.first()
+    }
 
     val categories: List<ExamCategoryInfo> = listOf(
         ExamCategoryInfo(
@@ -405,6 +483,151 @@ object DemoExamCatalog {
             totalMarks = 100,
             durationMinutes = 90,
             sizeKb = 118,
+            isDownloaded = false
+        ),
+        // 12..20 Subject-wise Mock Practice Sets
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_ENGLISH",
+            board = "SUBJECT",
+            categoryId = "SUBJ_ENGLISH",
+            sectionType = "SUBJECT",
+            filterTag = "ENGLISH",
+            title = "English – Full Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Grammar, Vocabulary & Comprehension Practice MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 96,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_ODIA",
+            board = "SUBJECT",
+            categoryId = "SUBJ_ODIA",
+            sectionType = "SUBJECT",
+            filterTag = "ODIA",
+            title = "Odia – Full Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Odia Grammar (ବ୍ୟାକରଣ) & Literature MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 102,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_GK",
+            board = "SUBJECT",
+            categoryId = "SUBJ_GK",
+            sectionType = "SUBJECT",
+            filterTag = "GK",
+            title = "General Knowledge – Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Static & Current National GK MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 98,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_ODISHA_GK",
+            board = "SUBJECT",
+            categoryId = "SUBJ_ODISHA_GK",
+            sectionType = "SUBJECT",
+            filterTag = "ODISHA_GK",
+            title = "Odisha GK – Full Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Odisha Culture, Districts, Temples & Schemes MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 104,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_ECONOMICS",
+            board = "SUBJECT",
+            categoryId = "SUBJ_ECONOMICS",
+            sectionType = "SUBJECT",
+            filterTag = "ECONOMICS",
+            title = "Economics – Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Indian Economy, RBI & State Budget MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 94,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_COMPUTER",
+            board = "SUBJECT",
+            categoryId = "SUBJ_COMPUTER",
+            sectionType = "SUBJECT",
+            filterTag = "COMPUTER",
+            title = "Computer Awareness – Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "MS Office, Shortcuts, Networking & OS MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 92,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_HISTORY",
+            board = "SUBJECT",
+            categoryId = "SUBJ_HISTORY",
+            sectionType = "SUBJECT",
+            filterTag = "HISTORY",
+            title = "History – Full Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Odisha & Indian History Exam MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 100,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_POLITY",
+            board = "SUBJECT",
+            categoryId = "SUBJ_POLITY",
+            sectionType = "SUBJECT",
+            filterTag = "POLITY",
+            title = "Indian Polity – Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Constitution, Parliament & Panchayati Raj MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 98,
+            isDownloaded = false
+        ),
+        ExamPaperEntity(
+            paperId = "DEMO_SUBJ_GEOGRAPHY",
+            board = "SUBJECT",
+            categoryId = "SUBJ_GEOGRAPHY",
+            sectionType = "SUBJECT",
+            filterTag = "GEOGRAPHY",
+            title = "Geography – Full Practice Set",
+            subtitle = "50 Questions • 45 Minutes",
+            headlineMeta = "Odisha & Indian Physical Geography MCQs",
+            totalQuestionsLabel = 50,
+            actualMcqCount = 20,
+            totalMarks = 50,
+            durationMinutes = 45,
+            sizeKb = 96,
             isDownloaded = false
         )
     )

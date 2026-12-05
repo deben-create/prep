@@ -20,6 +20,9 @@ interface ExamDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertPapers(papers: List<ExamPaperEntity>)
 
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertPapersIfMissing(papers: List<ExamPaperEntity>)
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun updatePaper(paper: ExamPaperEntity)
 

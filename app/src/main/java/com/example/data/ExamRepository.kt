@@ -15,9 +15,7 @@ class ExamRepository(private val dao: ExamDao) {
         if (dao.getPreferences() == null) {
             dao.savePreferences(AppPreferenceEntity())
         }
-        if (dao.getPaperCount() == 0) {
-            dao.insertPapers(DemoExamCatalog.initialDemoPapers())
-        }
+        dao.insertPapersIfMissing(DemoExamCatalog.initialDemoPapers())
     }
 
     suspend fun downloadMcqPackOffline(

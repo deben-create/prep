@@ -28,6 +28,8 @@ enum class BottomNavTab {
 sealed class ExamScreenRoute {
     data object Home : ExamScreenRoute()
     data object MockDirectory : ExamScreenRoute()
+    data class MockBoardSubCategories(val board: String) : ExamScreenRoute()
+    data class SubjectMockDetail(val subjectId: String) : ExamScreenRoute()
     data class CategoryDetail(val categoryId: String) : ExamScreenRoute()
     data object PyqSelectBoard : ExamScreenRoute()
     data class PyqBoardList(val board: String, val initialFilter: String = "CGLRE") : ExamScreenRoute()
