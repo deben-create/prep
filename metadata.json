@@ -1,0 +1,6 @@
+{
+  "name": "Odisha Exam Practice",
+  "description": "Offline-ready MCQ practice, mock tests, previous year questions (PYQ), and progress tracking dashboard for Odisha Government Exams (OPSC, OSSC, OSSSC) with Paper Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

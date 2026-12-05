@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Odisha Exam Practice</string>
+    <string name="app_subtitle">Mock • PYQ • Current Affairs</string>
+    <string name="banner_title">Odisha\nGovt. Exams\nPractice App</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_mock">Mock</string>
+    <string name="nav_pyq">PYQ</string>
+    <string name="nav_shop">Shop</string>
+    <string name="nav_profile">Profile</string>
+    <string name="theme_exam_blue">Exam Blue</string>
+    <string name="theme_paper_mode">Paper Mode</string>
+    <string name="theme_night_slate">Night Mode</string>
+    <string name="download_mcq_offline">Download MCQ Offline</string>
+    <string name="attend_mcq_exam">Attend MCQ Exam</string>
+    <string name="start_paper">Start Paper</string>
+    <string name="start_test">Start Test</string>
+    <string name="back_to_test">Back to Test</string>
+    <string name="view_solutions">View Solutions</string>
+    <string name="retake_test">Retake Test</string>
+    <string name="progress_dashboard">Offline Progress Dashboard</string>
+</resources>
